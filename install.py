@@ -1,16 +1,18 @@
-from database.connection import get_connection
+from database.connection import get_db_connection
 import sqlite3
 
 def install():
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
-        
-        connection.execute("""CREATE TABLE IF NOT EXISTS pesquisadores (id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT NOT NULL,
-        idade INTEGER NOT NULL DEFAULT 0,
-        ativo BOOLEAN NOT NULL DEFAULT 0,
-        especialidade TEXT NOT NULL)""")
+        connection.execute("DROP TABLE IF EXISTS pesquisadores")
+
+        connection.execute("""CREATE TABLE pesquisadores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            idade INTEGER NOT NULL,
+            ativo BOOLEAN NOT NULL,
+            especialidade TEXT NOT NULL)""")
 
         total = connection.execute("SELECT COUNT(*) FROM pesquisadores").fetchone()[0]
         if total == 0:
@@ -26,7 +28,7 @@ def install():
     finally:
         connection.close()
     
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
         connection.execute("DROP TABLE IF EXISTS dinossauros;")
@@ -70,7 +72,7 @@ def install():
     finally:
         connection.close()
     
-    connection = get_connection()
+    connection = get_db_connection()
 
     
     try:
