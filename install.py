@@ -1,16 +1,18 @@
-from database.connection import get_connection
+from database.connection import get_db_connection
 import sqlite3
 
 def install():
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
-        
-        connection.execute("""CREATE TABLE IF NOT EXISTS pesquisadores (id INTEGER PRIMARY KEY AUTOINCREMENT,
-        nome TEXT NOT NULL,
-        idade INTEGER NOT NULL DEFAULT 0,
-        ativo BOOLEAN NOT NULL DEFAULT 0,
-        especialidade TEXT NOT NULL)""")
+        connection.execute("DROP TABLE IF EXISTS pesquisadores")
+
+        connection.execute("""CREATE TABLE pesquisadores (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            idade INTEGER NOT NULL,
+            ativo BOOLEAN NOT NULL,
+            especialidade TEXT NOT NULL)""")
 
         total = connection.execute("SELECT COUNT(*) FROM pesquisadores").fetchone()[0]
         if total == 0:
@@ -22,7 +24,11 @@ def install():
                ("José", 67, False, "Arqueologia"),
                 ],)
         connection.commit()
-        
+
+    finally:
+        connection.close()
+    
+    connection = get_connection()
 
     try:
         connection.execute("DROP TABLE IF EXISTS dinossauros;")
@@ -61,12 +67,37 @@ def install():
                 )
                 
 
-        conexao.commit()
+        connection.commit()
+        
+    finally:
+        connection.close()
+    
+    connection = get_connection()
+
+    
+    try:
+        connection.execute("DROP TABLE IF EXISTS habitat;")    
+        
+        connection.execute("""CREATE TABLE IF NOT EXISTS habitat (id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT NOT NULL,
+        capacidade INTEGER NOT NULL DEFAULT 0,
+        seguro BOOLEAN NOT NULL DEFAULT 0,
+        bioma TEXT NOT NULL)""")
+
+        total_habitat = connection.execute("SELECT COUNT(*) FROM habitat").fetchone()[0]
+        if total == 0:
+            connection.executemany("INSERT INTO habitat (nome, capacidade, seguro, bioma) VALUES (?, ?, ?, ?)",
+              [("Velociraptor", 12, True, "Pantanal"),
+               ("Trex", 33, False, "Amazônia"),
+               ("Megalodonte", 5, False, "Cerrado"),
+               ("Animais marinhos minúsculos ", 8, True, "Caatinga"),
+               ("Aves jurássicas", 14, True, "Pampas"),
+                ],)
+        connection.commit()
 
     finally:
-        conexao.close()
-        
+        connection.close()
+
 if __name__ == "__main__":
     install()
     print("Banco de dados instalado com sucesso.")
-
