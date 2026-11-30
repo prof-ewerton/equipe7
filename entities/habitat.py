@@ -1,4 +1,4 @@
-Class Habitat:
+class Habitat:
     def __init__ (self, nome, capacidade, seguro, bioma):
         self.nome = nome
         self.capacidade = capacidade

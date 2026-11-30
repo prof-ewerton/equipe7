@@ -85,7 +85,7 @@ def install():
         bioma TEXT NOT NULL)""")
 
         total_habitat = connection.execute("SELECT COUNT(*) FROM habitat").fetchone()[0]
-        if total == 0:
+        if total_habitat == 0:
             connection.executemany("INSERT INTO habitat (nome, capacidade, seguro, bioma) VALUES (?, ?, ?, ?)",
               [("Velociraptor", 12, True, "Pantanal"),
                ("Trex", 33, False, "Amazônia"),
