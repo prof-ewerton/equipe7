@@ -31,7 +31,7 @@ def install():
             CREATE TABLE IF NOT EXISTS dinossauros (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
-                idade TEXT NOT NULL,
+                idade INTEGER NOT NULL,
                 carnivoro BOOLEAN NOT NULL,
                 especie TEXT NOT NULL
             )
@@ -41,23 +41,23 @@ def install():
         if cursor.fetchone()[0] == 0:
             connection.execute(
                 "INSERT INTO dinossauros (nome, idade, carnivoro, especie ) VALUES (?, ?, ?, ?)",
-                ("bob","12",True,"TiranossauroRex"),
+                ("bob",12,True,"TiranossauroRex"),
                 )
             connection.execute(
                 "INSERT INTO dinossauros (nome, idade, carnivoro, especie ) VALUES (?, ?, ?, ?)",
-                ("tony","13",False,"Mosassauro"),
+                ("tony",13,False,"Mosassauro"),
                 )
             connection.execute(
                 "INSERT INTO dinossauros (nome, idade, carnivoro, especie ) VALUES (?, ?, ?, ?)",
-                ("patatchi","17",True,"Pterodactilo"),
+                ("patatchi",17,True,"Pterodactilo"),
                 )
             connection.execute(
                 "INSERT INTO dinossauros (nome, idade, carnivoro, especie ) VALUES (?, ?, ?, ?)",
-                ("Carna","16",False,"Mosassauro"),
+                ("Carna",16,False,"Mosassauro"),
                 )
             connection.execute(
                 "INSERT INTO dinossauros (nome, idade, carnivoro, especie ) VALUES (?, ?, ?, ?)",
-                ("Poppy","9",False,"Estegossauro"),
+                ("Poppy",9,False,"Estegossauro"),
                 )
                 
 
