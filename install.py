@@ -28,7 +28,7 @@ def install():
     finally:
         connection.close()
     
-    connection = get_connection()
+    connection = get_db_connection()
 
     try:
         connection.execute("DROP TABLE IF EXISTS dinossauros;")
@@ -72,7 +72,7 @@ def install():
     finally:
         connection.close()
     
-    connection = get_connection()
+    connection = get_db_connection()
 
     
     try:
