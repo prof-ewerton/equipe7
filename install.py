@@ -70,7 +70,7 @@ def install():
     finally:
         connection.close()
     
-    connection = get_connection()
+        connection = get_connection()
 
     
     try:
@@ -83,7 +83,7 @@ def install():
         bioma TEXT NOT NULL)""")
 
         total_habitat = connection.execute("SELECT COUNT(*) FROM habitat").fetchone()[0]
-        if total == 0:
+        if total_habitat == 0:
             connection.executemany("INSERT INTO habitat (nome, capacidade, seguro, bioma) VALUES (?, ?, ?, ?)",
               [("Velociraptor", 12, True, "Pantanal"),
                ("Trex", 33, False, "Amazônia"),
@@ -91,7 +91,7 @@ def install():
                ("Animais marinhos minúsculos ", 8, True, "Caatinga"),
                ("Aves jurássicas", 14, True, "Pampas"),
                 ],)
-        connection.commit()
+        connection.commit() 
 
     finally:
         connection.close()
@@ -99,3 +99,4 @@ def install():
 if __name__ == "__main__":
     install()
     print("Banco de dados instalado com sucesso.")
+    
