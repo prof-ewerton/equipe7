@@ -1,7 +1,11 @@
+
 from entities.dinossauro import Dinossauro
 from repository.DAO_dinossauro import DAODinossauro
 
 class DinossauroService:
+
+class Services:
+
 
     def __init__(self, dao: DAODinossauro | None = None) -> None:
         self.dao = dao or DAODinossauro()
@@ -61,6 +65,12 @@ class PesquisadorService:
             return False
         raise ValueError("Digite 's' para sim ou 'n' para não.")
 
+class PesquisadorService:
+    def validar_nome(self, nome):
+        if nome is None or nome.strip() == "":
+            raise ValueError("O nome não pode ser vazio nem conter apenas espaços.")
+        return nome.strip()
+
 
     def validar_especialidade(self, especialidade):
         valor = (especialidade or "").strip()
@@ -77,6 +87,41 @@ class PesquisadorService:
             self.validar_ativo(ativo),
             self.validar_especialidade(especialidade),
         )
+
+
+    def validar_idade(self, idade):
+        try:
+            valor = int(str(idade).strip())
+        except ValueError:
+            raise ValueError("A idade deve ser um número inteiro.")
+        if valor < 0:
+            raise ValueError("A idade não pode ser negativa.")
+        return valor
+
+    def validar_ativo(self, ativo):
+        texto = str(ativo).strip().lower()
+        if texto in ("s", "sim", "true", "1"):
+            return True
+        if texto in ("n", "nao", "não", "false", "0"):
+            return False
+        raise ValueError("Digite 's' para sim ou 'n' para não.")
+
+    def validar_especialidade(self, especialidade):
+        valor = (especialidade or "").strip()
+        if valor not in ESPECIALIDADES:
+            raise ValueError(
+                "Especialidade inválida. Opções: " + ", ".join(ESPECIALIDADES) + "."
+            )
+        return valor
+
+    def cadastrar(self, nome, idade, ativo, especialidade):
+        pesquisador = Pesquisador(
+            self.validar_nome(nome),
+            self.validar_idade(idade),
+            self.validar_ativo(ativo),
+            self.validar_especialidade(especialidade),
+        )
+
 
         connection = get_db_connection()
         try:

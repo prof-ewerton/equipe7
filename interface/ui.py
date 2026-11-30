@@ -1,3 +1,4 @@
+
 from entities.dinossauro import Dinossauro
 from services.service import DinossauroService
 
@@ -18,6 +19,8 @@ class Ui:
         self.pesquisador_service = PesquisadorService()
             ]
 
+        self.pesquisador_service = PesquisadorService()
+
         self.MENU_OPTIONS = [
             (3, "Pesquisador", self.menu_pesquisador),
         ]
@@ -25,7 +28,7 @@ class Ui:
     def show(self):
         while True:
             print("\n===== PARQUE JURÁSSICO =====")
-=======
+
             print("\n===== TEMA DA EQUIPE =====")
 
             for number, description, action in self.MENU_OPTIONS:
@@ -47,6 +50,7 @@ class Ui:
 
             if not selected:
                 print("Opção inválida. Tente novamente.")
+
 
     def menu_dinossauro(self):
         while True:
@@ -179,6 +183,7 @@ class Ui:
             if d.especie == dinossauro_especie:
                 tipo = "carnívoro" if d.carnivoro else "herbívoro"
                 print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+
 
     def menu_pesquisador(self):
         print("\n===== PESQUISADOR =====")
