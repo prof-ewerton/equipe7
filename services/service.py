@@ -1,4 +1,4 @@
-"""class Services:
+class Services:
 
     def __init__(self, dinossauros):
         self.dinossauros = pesquisadores
@@ -28,7 +28,58 @@
         if self.dinossauros.find_by_id(dinossauro_id) is None:
             return False
         return self.dinossauros.delete(dinossauro_id)
-"""
 
+class PesquisadorService:
+    def validar_nome(self, nome):
+        if nome is None or nome.strip() == "":
+            raise ValueError("O nome não pode ser vazio nem conter apenas espaços.")
+        return nome.strip()
 
+    def validar_idade(self, idade):
+        try:
+            valor = int(str(idade).strip())
+        except ValueError:
+            raise ValueError("A idade deve ser um número inteiro.")
+        if valor < 0:
+            raise ValueError("A idade não pode ser negativa.")
+        return valor
 
+    def validar_ativo(self, ativo):
+        texto = str(ativo).strip().lower()
+        if texto in ("s", "sim", "true", "1"):
+            return True
+        if texto in ("n", "nao", "não", "false", "0"):
+            return False
+        raise ValueError("Digite 's' para sim ou 'n' para não.")
+
+    def validar_especialidade(self, especialidade):
+        valor = (especialidade or "").strip()
+        if valor not in ESPECIALIDADES:
+            raise ValueError(
+                "Especialidade inválida. Opções: " + ", ".join(ESPECIALIDADES) + "."
+            )
+        return valor
+
+    def cadastrar(self, nome, idade, ativo, especialidade):
+        pesquisador = Pesquisador(
+            self.validar_nome(nome),
+            self.validar_idade(idade),
+            self.validar_ativo(ativo),
+            self.validar_especialidade(especialidade),
+        )
+
+        connection = get_db_connection()
+        try:
+            cursor = connection.execute(
+                "INSERT INTO pesquisadores (nome, idade, ativo, especialidade) "
+                "VALUES (?, ?, ?, ?)",
+                (pesquisador.nome, pesquisador.idade, pesquisador.ativo, pesquisador.especialidade),
+            )
+            connection.commit()
+            pesquisador.id = cursor.lastrowid
+            return pesquisador
+        except sqlite3.Error:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
