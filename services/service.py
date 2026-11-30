@@ -45,6 +45,10 @@ class Services:
     
     def pegar_dinossauro_especie(self, dinossauro_especie: str) -> Dinossauro | None:
         return self.dao.find_by_especie(dinossauro_especie)
+    
+    def pagina_dinossauro(self, dino_por_pg : int, dinos_passados : int) -> list[Dinossauro]:
+        return self.dao.paginacao_dinossauro(dino_por_pg,dinos_passados)
+
 
 class PesquisadorService:
     def validar_nome(self, nome):
@@ -221,3 +225,6 @@ class PesquisadorService:
             raise
         finally:
             connection.close()
+
+
+

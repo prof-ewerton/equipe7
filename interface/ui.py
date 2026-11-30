@@ -60,6 +60,12 @@ class Ui:
             print("\n===== DINOSSAUROS =====")
             print("1 - Cadastrar dinossauro")
             print("2 - Listar dinossauros")
+            print("3 - Listar dinossauros por id")
+            print("4 - Listar dinossauros por nome")
+            print("5 - Listar dinossauros por idade")
+            print("6 - Listar dinossauros por alimentação")
+            print("7 - Listar dinossauros por especie")
+            print("8 - Paginação de dinossauros")
             print("0 - Voltar")
             option = input("Escolha uma opção: ")
 
@@ -67,6 +73,24 @@ class Ui:
                 self.cadastrar_dinossauro()
             elif option == "2":
                 self.listar_dinossauros()
+            elif option == "3":
+                dino_id = input("Digite o id: ")
+                self.pegar_dinossauro_id(dino_id)
+            elif option == "4":
+                dino_nome = input("Digite o nome: ")
+                self.pegar_dinossauro_nome(dino_nome)
+            elif option == "5":
+                dino_idade = input("Digite a idade: ")
+                self.pegar_dinossauro_idade(dino_idade)
+            elif option == "6":
+                dino_carnivoro = input(_ler_booleano("É carnivoro: "))
+                self.pegar_dinossauro_carnivoro(dino_carnivoro)
+            elif option == "7":
+                dino_especie = input("Digite a especie: ")
+                self.pegar_dinossauro_especie(dino_especie)
+            elif option == "8":
+                dino_por_pg = input("Quantos registros por página: ")
+                self.paginacao(dino_por_pg)
             elif option == "0":
                 break
             else:
@@ -119,7 +143,7 @@ class Ui:
             
     def pegar_dinossauro_id(self, dinossauro_id: str):
         try:
-            dinossauros = self.dinossauro_service.pegar_dinossauros_id(dinossauro_id)
+            dinossauros = self.dinossauro_service.listar_dinossauros()
         except RuntimeError as erro:
             print(f"Erro: {erro}")
             return
@@ -133,7 +157,7 @@ class Ui:
                 
     def pegar_dinossauro_nome(self, dinossauro_nome: str):
         try:
-            dinossauros = self.dinossauro_service.pegar_dinossauros_nome(dinossauro_nome)
+            dinossauros = self.dinossauro_service.listar_dinossauros()
         except RuntimeError as erro:
             print(f"Erro: {erro}")
             return
@@ -147,7 +171,7 @@ class Ui:
                 
     def pegar_dinossauro_idade(self, dinossauro_idade: int):
         try:
-            dinossauros = self.dinossauro_service.pegar_dinossauros_idade(dinossauro_idade)
+            dinossauros = self.dinossauro_service.listar_dinossauros()
         except RuntimeError as erro:
             print(f"Erro: {erro}")
             return
@@ -161,7 +185,7 @@ class Ui:
                 
     def pegar_dinossauro_carnivoro(self, dinossauro_carnivoro: bool):
         try:
-            dinossauros = self.dinossauro_service.pegar_dinossauros_carnivoro(dinossauro_carnivoro)
+            dinossauros = self.dinossauro_service.listar_dinossauros()
         except RuntimeError as erro:
             print(f"Erro: {erro}")
             return
@@ -175,7 +199,7 @@ class Ui:
                 
     def pegar_dinossauro_especie(self, dinossauro_especie: str):
         try:
-            dinossauros = self.dinossauro_service.pegar_dinossauros_especie(dinossauro_especie)
+            dinossauros = self.dinossauro_service.listar_dinossauros()
         except RuntimeError as erro:
             print(f"Erro: {erro}")
             return
@@ -186,6 +210,33 @@ class Ui:
             if d.especie == dinossauro_especie:
                 tipo = "carnívoro" if d.carnivoro else "herbívoro"
                 print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+
+    def paginacao(self, registro_por_pg : int):
+        
+        dinossauros = self.dinossauro_service.listar_dinossauros()
+        pg_atual = 1
+        registros_totais = sum(dinossauros)
+        dinos_passados = 0
+        
+        while True:
+            print("------------------paginação----------------")
+            print(f"---registros totais: {registros_totais}---")
+            print(f"---------pagina atual: {pg_atual}---------")
+            pagina = self.dinossauro_service.pagina_dinossauro(registro_por_pg,dino_passados)
+            print(pagina)
+            
+            mudar_pg = input("digite P para proxima pagina, A para a anterior ou S para sair da paginação: ")
+            
+            if mudar_pg == "P":
+                dinos_passados = dinos_passados + registro_por_pg
+                pg_atual = pg_atual + 1
+            elif mudar_pg == "A":
+                dinos_passados = dinos_passados - registro_por_pg
+                pg_atual = pg_atual - 1
+            elif mudar_pg == "S":
+                break
+            else:
+                print("opção invalida")
 
 
     def menu_pesquisador(self):
@@ -269,4 +320,5 @@ class Ui:
                 return validador(input(mensagem))
             except ValueError as erro:
                 print(f"Valor inválido: {erro}")
+
 
