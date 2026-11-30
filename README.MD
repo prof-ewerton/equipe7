@@ -30,6 +30,14 @@ A funcionalidade deverá:
 
 
 # Entidades
-Paulo. pesquisador - nome(string), idade(integer), ativo(boolean), especialidade (string)
+
+7. Parque Jurássico - Mundo dos dinossauros
+
+Sistema para administrar dinossauros e pesquisas pré-históricas
+
+Daniel. Habitat - nome(string), capacidade(integer), seguro (boolean), bioma (string)
+
 Vpantaleao. Dinossauro - nome str, idade str, carnívoro bool, espécie str
-Daniel. habitat - nome str, capacidade int, seguro bool, bioma str
+
+Paulo. Entidade 3 (pesquisador) - nome(string), idade(integer), ativo(boolean), especialidade (string)
+
