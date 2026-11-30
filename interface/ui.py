@@ -1,19 +1,20 @@
+rom entities.dinossauro import Dinossauro
+from services.service import DinossauroService
+
+
 class Ui:
 
     def __init__(self):
-
+        self.dinossauro_service = DinossauroService()
         self.MENU_OPTIONS = [
-            (1, "Entity one", self.menu_entity_one),
+            (1, "Dinossauros", self.menu_dinossauro),
         ]
 
     def show(self):
         while True:
-            print("\n===== TEMA DA EQUIPE =====")
-
-            # Exibe as opções dinamicamente
+            print("\n===== PARQUE JURÁSSICO =====")
             for number, description, action in self.MENU_OPTIONS:
                 print(f"{number} - {description}")
-
             print("0 - Sair")
 
             option = input("Escolha uma opção: ")
@@ -23,16 +24,143 @@ class Ui:
                 break
 
             selected = False
-
             for item in self.MENU_OPTIONS:
                 if str(item[0]) == option:
                     item[2]()
                     selected = True
                     break
-            
+
             if not selected:
                 print("Opção inválida. Tente novamente.")
 
-    def menu_entity_one(self):
-        print("\n===== TEMA DA EQUIPE =====")
-        print("= Entidade do Estudante ==")
+    def menu_dinossauro(self):
+        while True:
+            print("\n===== DINOSSAUROS =====")
+            print("1 - Cadastrar dinossauro")
+            print("2 - Listar dinossauros")
+            print("0 - Voltar")
+            option = input("Escolha uma opção: ")
+
+            if option == "1":
+                self.cadastrar_dinossauro()
+            elif option == "2":
+                self.listar_dinossauros()
+            elif option == "0":
+                break
+            else:
+                print("Opção inválida. Tente novamente.")
+
+    def _ler_idade(self) -> int:
+        while True:
+            try:
+                return int(input("Idade (número inteiro): "))
+            except ValueError:
+                print("Digite um número inteiro válido.")
+
+    def _ler_booleano(self, pergunta: str) -> bool:
+        while True:
+            resposta = input(f"{pergunta} (s/n): ").strip().lower()
+            if resposta == "s":
+                return True
+            if resposta == "n":
+                return False
+            print("Responda apenas com 's' ou 'n'.")
+
+    def cadastrar_dinossauro(self):
+        print("\n--- Cadastro de dinossauro ---")
+        nome = input("Nome: ")
+        idade = self._ler_idade()
+        carnivoro = self._ler_booleano("É carnívoro?")
+        print("Espécies permitidas: " + ", ".join(Dinossauro.ESPECIES))
+        especie = input("Espécie (digite exatamente como acima): ")
+
+        try:
+            self.dinossauro_service.criar_dinossauro(nome, idade, carnivoro, especie)
+            print("Dinossauro cadastrado com sucesso!")
+        except ValueError as erro:
+            print(f"Cadastro não realizado: {erro}")
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+
+    def listar_dinossauros(self):
+        try:
+            dinossauros = self.dinossauro_service.listar_dinossauros()
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            tipo = "carnívoro" if d.carnivoro else "herbívoro"
+            print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+            
+    def pegar_dinossauro_id(self, dinossauro_id: str):
+        try:
+            dinossauros = self.dinossauro_service.pegar_dinossauros_id(dinossauro_id)
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            if d.id == dinossauro_id:
+                tipo = "carnívoro" if d.carnivoro else "herbívoro"
+                print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+                
+    def pegar_dinossauro_nome(self, dinossauro_nome: str):
+        try:
+            dinossauros = self.dinossauro_service.pegar_dinossauros_nome(dinossauro_nome)
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            if d.nome == dinossauro_nome:
+                tipo = "carnívoro" if d.carnivoro else "herbívoro"
+                print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+                
+    def pegar_dinossauro_idade(self, dinossauro_idade: int):
+        try:
+            dinossauros = self.dinossauro_service.pegar_dinossauros_idade(dinossauro_idade)
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            if d.idade == dinossauro_idade:
+                tipo = "carnívoro" if d.carnivoro else "herbívoro"
+                print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+                
+    def pegar_dinossauro_carnivoro(self, dinossauro_carnivoro: bool):
+        try:
+            dinossauros = self.dinossauro_service.pegar_dinossauros_carnivoro(dinossauro_carnivoro)
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            if d.carnivoro == dinossauro_carnivoro:
+                tipo = "carnívoro" if d.carnivoro else "herbívoro"
+                print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")
+                
+    def pegar_dinossauro_especie(self, dinossauro_especie: str):
+        try:
+            dinossauros = self.dinossauro_service.pegar_dinossauros_especie(dinossauro_especie)
+        except RuntimeError as erro:
+            print(f"Erro: {erro}")
+            return
+        if not dinossauros:
+            print("Nenhum dinossauro cadastrado.")
+            return
+        for d in dinossauros:
+            if d.especie == dinossauro_especie:
+                tipo = "carnívoro" if d.carnivoro else "herbívoro"
+                print(f"{d.id} - {d.nome}, {d.idade} anos, {tipo}, {d.especie}")

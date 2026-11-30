@@ -1,4 +1,4 @@
-class Entity:
+class Dinossauro:
     
     ESPECIES = ('TiranossauroRex','Mosassauro','Pterodactilo','Estegossauro')
     
