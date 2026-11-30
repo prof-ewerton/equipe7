@@ -80,15 +80,3 @@ class DAODinossauro:
             raise RuntimeError("Erro ao consultar banco de dados.") from erro
         finally:
             connection.close()
-            
-    def paginacao_dinossauro(self, dino_por_pg : int, dinos_passados : int) -> list[Dinossauro]:
-        connection = get_connection()
-        try:
-            linha = connection.execute(
-                "SELECT * FROM dinossauros LIMIT ? OFFSET ?",
-                (dino_por_pg, dinos_passados,)).fetchone()
-            return self._para_entidade(linha) if linha else None
-        except sqlite3.Error as erro:
-            raise RuntimeError("Erro ao consultar banco de dados.") from erro
-        finally:
-            connection.close()

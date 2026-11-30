@@ -28,11 +28,7 @@ def install():
     finally:
         connection.close()
     
-<<<<<<< HEAD
-    connection = get_connection()
-=======
     connection = get_db_connection()
->>>>>>> f34789ec0f2a5f7de573fd40515b3a2378c60567
 
     try:
         connection.execute("DROP TABLE IF EXISTS dinossauros;")
@@ -76,11 +72,7 @@ def install():
     finally:
         connection.close()
     
-<<<<<<< HEAD
-    connection = get_connection()
-=======
     connection = get_db_connection()
->>>>>>> f34789ec0f2a5f7de573fd40515b3a2378c60567
 
     
     try:
@@ -93,11 +85,7 @@ def install():
         bioma TEXT NOT NULL)""")
 
         total_habitat = connection.execute("SELECT COUNT(*) FROM habitat").fetchone()[0]
-<<<<<<< HEAD
-        if total == 0:
-=======
         if total_habitat == 0:
->>>>>>> f34789ec0f2a5f7de573fd40515b3a2378c60567
             connection.executemany("INSERT INTO habitat (nome, capacidade, seguro, bioma) VALUES (?, ?, ?, ?)",
               [("Velociraptor", 12, True, "Pantanal"),
                ("Trex", 33, False, "Amazônia"),
@@ -113,3 +101,5 @@ def install():
 if __name__ == "__main__":
     install()
     print("Banco de dados instalado com sucesso.")
+    
+
