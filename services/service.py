@@ -1,31 +1,60 @@
-class Services:
+import sqlite3
 
-    def __init__(self, pesquisadores):
-        self.pesquisadores = pesquisadores
+from database.connection import get_db_connection
+from entities.entity import ESPECIALIDADES, Pesquisador
 
-    def criar_pesquisador(self, nome, idade, ativo, especialidade):
+
+class PesquisadorService:
+    def validar_nome(self, nome):
         if nome is None or nome.strip() == "":
-            raise ValueError("Você deve preencher o nome")
-        pesquisador = (nome.strip(), (especialidade or "").strip(), 0)
-        return self.pesquisadores.create(pesquisador)
+            raise ValueError("O nome não pode ser vazio nem conter apenas espaços.")
+        return nome.strip()
 
-    def listar_pesquisador(self):
-        return self.pesquisadores.find_all()
+    def validar_idade(self, idade):
+        try:
+            valor = int(str(idade).strip())
+        except ValueError:
+            raise ValueError("A idade deve ser um número inteiro.")
+        if valor < 0:
+            raise ValueError("A idade não pode ser negativa.")
+        return valor
 
-    def pegar_pesquisador(self, pesquisador_id):
-        return self.pesquisadores.find_by_id(pesquisador_id)
-
-    def atualizar_pesquisador(self, nome, idade, ativo, especialidade):
-        if nome is None or nome.strip() == "":
-            raise ValueError("Você deve preencher o nome")
-        atual = self.pesquisadores.find_by_id(pesquisador_id)
-        if atual is None:
+    def validar_ativo(self, ativo):
+        texto = str(ativo).strip().lower()
+        if texto in ("s", "sim", "true", "1"):
+            return True
+        if texto in ("n", "nao", "não", "false", "0"):
             return False
-        pesquisador = (nome.strip(), (especialidade or "").strip(), atual[3], pesquisador_id)
-        return self.pesquisadores.update(pesquisador)
+        raise ValueError("Digite 's' para sim ou 'n' para não.")
 
-    def pegar_pesquisador(self, pesquisador_id):
-        if self.pesquisadores.find_by_id(pesquisador_id) is None:
-            return False
-        return self.pesquisadores.delete(pesquisador_id)
+    def validar_especialidade(self, especialidade):
+        valor = (especialidade or "").strip()
+        if valor not in ESPECIALIDADES:
+            raise ValueError(
+                "Especialidade inválida. Opções: " + ", ".join(ESPECIALIDADES) + "."
+            )
+        return valor
 
+    def cadastrar(self, nome, idade, ativo, especialidade):
+        pesquisador = Pesquisador(
+            self.validar_nome(nome),
+            self.validar_idade(idade),
+            self.validar_ativo(ativo),
+            self.validar_especialidade(especialidade),
+        )
+
+        connection = get_db_connection()
+        try:
+            cursor = connection.execute(
+                "INSERT INTO pesquisadores (nome, idade, ativo, especialidade) "
+                "VALUES (?, ?, ?, ?)",
+                (pesquisador.nome, pesquisador.idade, pesquisador.ativo, pesquisador.especialidade),
+            )
+            connection.commit()
+            pesquisador.id = cursor.lastrowid
+            return pesquisador
+        except sqlite3.Error:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
